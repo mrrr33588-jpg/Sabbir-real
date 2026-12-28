@@ -118,7 +118,7 @@ function ic(n){return `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${P[
 function video(v,i){const k=(n,a,i_,t,c="")=>b(n,ic(i_)+"<br>"+t,`data-a="${a}" data-i="${i}" class="${c}"`);
 return `<section class="v" style="background:linear-gradient(160deg,${v.g})">${v.src?`<video src="${v.src}" loop playsinline muted></video>`:""}
 <div class="info"><b>@${esc(v.u)}</b>${on(23)?`<div>${esc(v.c)}</div><div>♫ আসল সাউন্ড</div>`:""}</div>
-<div class="side">${on(21)?`<div class="av">${esc(v.u[0])}</div>`:""}${b(20,v.f?"✓":"+",`class="f" data-a="f" data-i="${i}" aria-label="ফলো"`)}${k(14,"l","heart",v.l?1:0,v.l?"liked":"")}${k(15,"c","chat",(v.m||[]).length)}${k(17,"s","save","সেভ",v.s?"saved":"")}${k(16,"h","share","শেয়ার")}${k(24,"x","no","আগ্রহী নই","x")}${on(22)?'<div class="disc"></div>':""}</div></section>`}
+<div class="side">${on(21)?`<div class="av">${esc(v.u[0])}</div>`:""}${b(20,v.f?"✓":"+",`class="f" data-a="f" data-i="${i}" aria-label="ফলো"`)}${k(14,"l","heart",v.n??(v.l?1:0),v.l?"liked":"")}${k(15,"c","chat",(v.m||[]).length)}${k(17,"s","save","সেভ",v.s?"saved":"")}${k(16,"h","share","শেয়ার")}${k(24,"x","no","আগ্রহী নই","x")}${on(22)?'<div class="disc"></div>':""}</div></section>`}
 let dur="১৫ সে",stream=null,rec=null,pt=0,front=true,who=null;
 const PPL=["মিতু","রাফি","তানিয়া","ইমন","নীলা"],av=(t,c="")=>`<div class="av ${c}">${esc(t[0])}</div>`;
 const li=(a,t,sub,end="",at="")=>`<button class="li" ${at}>${a}<span><b>${t}</b><small>${sub}</small></span>${end}</button>`;
@@ -142,7 +142,7 @@ else if(d.x=="menu"){document.body.insertAdjacentHTML("beforeend",`<div class="d
 else if(d.x=="flip"){front=!front;stream?.getTracks().forEach(x=>x.stop());stream=null}
 else if(d.x=="soon"){$("msg2").textContent="এই টুলটি পরের ধাপে যোগ হবে";return}
 else if(d.x=="rec"){if(rec){rec.stop();return}if(!stream){$("msg2").textContent="ক্যামেরা চালু নেই";return}
-const c=[];rec=new MediaRecorder(stream);rec.ondataavailable=x=>c.push(x.data);rec.onstop=()=>{vids.unshift({u:name_,c:"আমার ভিডিও",g:"#000,#000",src:URL.createObjectURL(new Blob(c,{type:rec.mimeType})),mine:1});rec=null;if(page=="add"){page="home";tab=5;render()}};rec.start();t.classList.add("go");return}
+const c=[];rec=new MediaRecorder(stream);rec.ondataavailable=x=>c.push(x.data);rec.onstop=()=>{if(window.pub){window.pub(new Blob(c,{type:rec.mimeType}));rec=null;page="home";render();return}vids.unshift({u:name_,c:"আমার ভিডিও",g:"#000,#000",src:URL.createObjectURL(new Blob(c,{type:rec.mimeType})),mine:1});rec=null;if(page=="add"){page="home";tab=5;render()}};rec.start();t.classList.add("go");return}
 else return;render()});
 document.addEventListener("keydown",e=>{if(e.target.id=="cm2"&&e.key=="Enter"&&e.target.value.trim()){chat.push(who+": "+e.target.value.trim());put("chat",chat);render()}});
 vids.push({u:"বিজ্ঞান ঘর",c:"আকাশ কেন নীল #বিজ্ঞান",g:"#1d4ed8,#020617",k:"s"},{u:"আমাদের পাড়া",c:"পাড়ার মেলা #কমিউনিটি",g:"#b45309,#1c1917",k:"c"});
@@ -291,7 +291,7 @@ else if(d.s=="make"){const n=$("hn").value.trim(),l=[...document.querySelectorAl
 document.addEventListener("change",e=>{const f=e.target.id=="sf"&&e.target.files[0];if(f)posted({u:URL.createObjectURL(f),v:f.type.startsWith("video")})});
 let signup=false;
 function login(){document.querySelector(".lg")?.remove();if(get("in",false))return;
-document.body.insertAdjacentHTML("beforeend",`<div class="lg"><div><div class="logo">▶</div><h1>সাব্বির রিয়েল</h1><div>আপনার গল্প, আপনার রিল</div><div class="card"><div class="tb"><button class="${signup?"":"on"}" data-lg="in">লগইন</button><button class="${signup?"on":""}" data-lg="up">নতুন অ্যাকাউন্ট</button></div>${signup?'<input type="text" id="ln" placeholder="আপনার নাম" autocomplete="name">':""}<input type="text" id="le" placeholder="ফোন নম্বর বা ইমেইল"><input type="password" id="lp" placeholder="পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)" autocomplete="off"><button data-lg="eye">পাসওয়ার্ড দেখুন</button><button class="go" data-lg="ok">${signup?"অ্যাকাউন্ট খুলুন":"লগইন করুন"}</button><p id="lm" role="alert"></p><button data-lg="guest">অতিথি হিসেবে দেখুন</button></div><p>এটি নমুনা লগইন। আসল পাসওয়ার্ড দেবেন না। কিছু যাচাই বা সেভ করা হয় না।</p></div></div>`)}
+document.body.insertAdjacentHTML("beforeend",`<div class="lg"><div><div class="logo">▶</div><h1>সাব্বির রিয়েল</h1><div>আপনার গল্প, আপনার রিল</div><div class="card"><div class="tb"><button class="${signup?"":"on"}" data-lg="in">লগইন</button><button class="${signup?"on":""}" data-lg="up">নতুন অ্যাকাউন্ট</button></div>${signup?'<input type="text" id="ln" placeholder="আপনার নাম" autocomplete="name">':""}<input type="text" id="le" placeholder="ইমেইল"><input type="password" id="lp" placeholder="পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)" autocomplete="off"><button data-lg="eye">পাসওয়ার্ড দেখুন</button><button class="go" data-lg="ok">${signup?"অ্যাকাউন্ট খুলুন":"লগইন করুন"}</button><p id="lm" role="alert"></p><button data-lg="guest">অতিথি হিসেবে দেখুন</button></div><p>সার্ভারের তথ্য না বসালে আসল পাসওয়ার্ড দেবেন না।</p></div></div>`)}
 function enter(){put("in",true);login();render()}
 document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;const a=t.dataset.lg;
 if(t.dataset.act=="লগ আউট"){put("in",false);page="home";sub=null;render();login();return}
@@ -300,4 +300,31 @@ else if(a=="eye"){$("lp").type=$("lp").type=="password"?"text":"password"}
 else{const id=$("le").value.trim(),m=$("lm");if(signup&&!$("ln").value.trim())m.textContent="নাম লিখুন";else if(!/^(\+?\d{10,14}|\S+@\S+\.\S+)$/.test(id))m.textContent="সঠিক ফোন নম্বর বা ইমেইল লিখুন (নম্বর ইংরেজিতে)";else if($("lp").value.length<6)m.textContent="পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে";else{if(signup){name_=$("ln").value.trim();put("name",name_)}enter()}}},true);
 login();
 render();
-</script></body></html>
+</script><script type="module">
+// ↓↓ এই তিন জায়গায় নিজের তথ্য বসান ↓↓
+const firebaseConfig={apiKey:"AIzaSyBi3hDO9aU6WKAJnMuSPk5BwKVKrmphNwg",authDomain:"sabbir-dd78d.firebaseapp.com",projectId:"sabbir-dd78d",appId:"1:1050456998788:web:2b5456d9f34dc5bec213d1"};
+const CLOUD="YOUR_CLOUD_NAME",PRESET="YOUR_UNSIGNED_PRESET";
+if(!firebaseConfig.apiKey.startsWith("YOUR_")){
+const B="https://www.gstatic.com/firebasejs/10.12.2/firebase-",[{initializeApp},A,F]=await Promise.all(["app","auth","firestore"].map(n=>import(B+n+".js")));
+const app=initializeApp(firebaseConfig),auth=A.getAuth(app),db=F.getFirestore(app);let stop;
+vids.length=0;PPL.length=0;put("in",false);login();render();
+const say=t=>{const m=$("lm");if(m)m.textContent=t;else alert(t)},fail=e=>say("হয়নি: "+(e.code||e.message));
+window.pub=async f=>{const u=auth.currentUser;if(!u||!f)return;if(f.size>50e6)return say("৫০ MB-এর ছোট ভিডিও দিন");const cap=$("cap")?.value||"";
+try{const body=new FormData();body.append("file",f);body.append("upload_preset",PRESET);const r=await(await fetch(`https://api.cloudinary.com/v1_1/${CLOUD}/video/upload`,{method:"POST",body})).json();if(!r.secure_url)throw Error(r.error?.message);
+await F.addDoc(F.collection(db,"posts"),{uid:u.uid,name:u.displayName||name_,caption:cap.slice(0,150),url:r.secure_url,likes:[],time:F.serverTimestamp()});say("ভিডিও আপলোড হয়েছে")}catch(e){fail(e)}};
+A.onAuthStateChanged(auth,u=>{stop?.();put("in",!!u);if(u){name_=u.displayName||name_;put("name",name_)}login();render();if(!u)return;
+stop=F.onSnapshot(F.query(F.collection(db,"posts"),F.orderBy("time","desc"),F.limit(20)),snap=>{const old=Object.fromEntries(vids.map(v=>[v.id,v]));
+vids.splice(0,vids.length,...snap.docs.map(d=>{const p=d.data();return{...old[d.id],id:d.id,uid:p.uid,u:p.name,c:p.caption,g:"#17112b,#000",src:/^https:\/\/res\.cloudinary\.com\/[^"<> ]+$/.test(p.url)?p.url:"",l:p.likes.includes(u.uid),n:p.likes.length,mine:p.uid==u.uid}}));if(page=="home"||page=="me")render()},fail)});
+window.addEventListener("click",e=>{if(e.target.tagName=="VIDEO")e.target.muted=false;const t=e.target.closest("button");if(!t)return;const d=t.dataset,u=auth.currentUser;
+if(d.act=="লগ আউট")A.signOut(auth);
+if(d.lg=="guest"){e.stopImmediatePropagation();say("অ্যাকাউন্ট খুলে ঢুকুন")}
+else if(d.lg=="ok"){e.stopImmediatePropagation();const em=$("le").value.trim(),pw=$("lp").value,n=$("ln")?.value.trim();
+if($("ln")){if(!n)return say("নাম লিখুন");A.createUserWithEmailAndPassword(auth,em,pw).then(c=>A.updateProfile(c.user,{displayName:n})).then(()=>{name_=n;put("name",n);render()}).catch(fail)}else A.signInWithEmailAndPassword(auth,em,pw).catch(fail)}
+else if(u&&(d.a=="l"||d.a=="x")){e.stopImmediatePropagation();const v=vids[d.i],ref=F.doc(db,"posts",v.id);
+if(d.a=="l")F.updateDoc(ref,{likes:v.l?F.arrayRemove(u.uid):F.arrayUnion(u.uid)}).catch(fail);
+else if(v.mine){if(confirm("ভিডিওটি মুছবেন?"))F.deleteDoc(ref).catch(fail)}
+else F.addDoc(F.collection(db,"reports"),{post:v.id,by:u.uid}).then(()=>{v.x=1;render()}).catch(fail)}},true);
+window.addEventListener("change",e=>{if(e.target.id=="up"){e.stopImmediatePropagation();window.pub(e.target.files[0]);page="home";render()}},true);
+}
+</script>
+</body></html>
