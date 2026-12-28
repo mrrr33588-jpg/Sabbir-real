@@ -445,6 +445,35 @@ let sig="";const r3=render;render=function(){const f=$("feed"),now=page+tab+vids
 if(page=="home"&&f&&now==sig){f.querySelectorAll(".v").forEach(el=>{const v=vids[el.querySelector("[data-i]")?.dataset.i];if(!v)return;const set=(a,cls,on_,n)=>{const x=el.querySelector(`[data-a="${a}"]`);if(!x)return;x.classList.toggle(cls,!!on_);if(n!=null)(x.querySelector(".ix")||x).lastChild.textContent=n};
 set("l","liked",v.l,v.n??(v.l?1:0));set("s","saved",v.s);const fb=el.querySelector('[data-a="f"]');if(fb)fb.textContent=v.f?"✓":"+"});return}
 const at={};document.querySelectorAll("#feed video").forEach(x=>at[x.getAttribute("src")]=x.currentTime);r3();sig=now;document.querySelectorAll("#feed video").forEach(x=>{const t=at[x.getAttribute("src")];if(t)x.currentTime=t})};
+const NEED='<p class="g p">আগে লগইন করুন।</p>',box=t=>`<p class="g p">${t}</p>`,zb=(z,t,n="")=>`<button class="fb" data-z="${z}" data-n="${n}">${t}</button> `;
+let off_=[],perm={},msg="";
+const PG={
+"পাসওয়ার্ড":()=>window.acct?.user?box("রিসেট লিংক যাবে: "+esc(acct.user.email)+"<br>লিংক থেকে নতুন পাসওয়ার্ড দিন। ইনবক্সে না পেলে Spam দেখুন।")+zb("reset","পাসওয়ার্ড বদলের ইমেইল পাঠান"):NEED,
+"ডিভাইস":()=>box("<b>এই ডিভাইস</b><br>"+esc((navigator.userAgent.match(/\(([^)]+)\)/)||[,"অজানা"])[1])+"<br>শেষ লগইন: "+esc(window.acct?.user?.metadata.lastSignInTime||"অজানা"))+box("অন্য ডিভাইস সন্দেহ হলে পাসওয়ার্ড বদলান।"),
+"অ্যাপের অনুমতি":()=>`<div class="g">${[["camera","ক্যামেরা"],["microphone","মাইক্রোফোন"]].map(([k,n])=>`<div class="row"><span>${n}</span>${{granted:"চালু",denied:"বন্ধ",prompt:"জিজ্ঞেস করবে"}[perm[k]]||"অজানা"}</div>`).join("")}</div>`+zb("ask","অনুমতি দিন")+box("বন্ধ করতে: ঠিকানার পাশের আইকন → Permissions → Reset বা Block।"),
+"ডেটা ডাউনলোড":()=>box("প্রোফাইল, আপনার সাম্প্রতিক ভিডিওর লিংক, সেটিংস ও ইতিহাস একটি ফাইলে নামবে।")+zb("data","ফাইল ডাউনলোড করুন"),
+"অ্যাকাউন্ট ডিলিট":()=>window.acct?.user?box("আপনার অ্যাকাউন্ট, পোস্ট ও ফলো মুছে যাবে। ফেরানো যাবে না। অন্যের ভিডিওতে করা কমেন্ট আর সার্ভারে জমা ভিডিও ফাইল থেকে যাবে।")+'<input type="password" id="dp" autocomplete="off" placeholder="পাসওয়ার্ড দিন">'+zb("kill","স্থায়ীভাবে ডিলিট করুন"):NEED,
+"অফলাইন ভিডিও":()=>box("পেজ খোলা থাকা অবস্থায় নেট ছাড়া দেখতে পারবেন।")+zb("save","ফিডের ৫টি ভিডিও নামান")+`<div class="g">${off_.map((u,i)=>`<button class="row" data-z="play" data-n="${i}"><span>ভিডিও ${i+1}</span>▶</button>`).join("")||'<p class="p">কিছু নামানো নেই।</p>'}</div>`,
+"জায়গা খালি করুন":()=>box(`নামানো অফলাইন ভিডিও: ${off_.length}টি`)+zb("clear","ক্যাশ ও অফলাইন ভিডিও মুছুন"),
+"ওয়ালপেপার":()=>box("ওয়েবসাইট থেকে ফোনের ওয়ালপেপার বদলানো যায় না। ভিডিওতে চেপে ধরে ডাউনলোড করুন, তারপর গ্যালারি থেকে ওয়ালপেপার দিন।"),
+"কমেন্ট ইতিহাস":()=>`<div class="g">${get("cmts",[]).map(c=>`<p class="row">${esc(c)}</p>`).join("")||'<p class="p">এখনো কোনো কমেন্ট নেই।</p>'}</div>`+zb("cc","ইতিহাস মুছুন")};
+const s0=settings;settings=function(){return PG[sub]?head(sub,"set")+PG[sub]()+`<p role="status">${msg}</p>`:s0()};
+async function prep(){if(!window.caches)return;off_=(await (await caches.open("reels")).keys()).map(r=>r.url)}
+const again=m=>{msg=m||"";if(page=="set")render()};
+window.addEventListener("click",async e=>{const t=e.target.closest("button");if(!t)return;const d=t.dataset;
+if(d.sub){msg="";await prep().catch(()=>{});for(const k of ["camera","microphone"])try{perm[k]=(await navigator.permissions.query({name:k})).state}catch{}again();return}
+const z=d.z;if(!z)return;try{
+if(z=="reset"){await acct.reset();again("ইমেইল পাঠানো হয়েছে")}
+else if(z=="ask"){const m=await navigator.mediaDevices.getUserMedia({video:true,audio:true});m.getTracks().forEach(x=>x.stop());perm={camera:"granted",microphone:"granted"};again()}
+else if(z=="data"){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify({name:name_,email:window.acct?.user?.email,profile:{user:me.user,bio:me.bio},videos:vids.filter(v=>v.mine).map(v=>({caption:v.c,url:v.src})),settings:cfg,watched:get("seen",[]),comments:get("cmts",[]),search:get("hist",[])},null,2)],{type:"application/json"}));a.download="sabbir-reel-data.json";a.click()}
+else if(z=="kill"){again("মোছা হচ্ছে…");await acct.remove($("dp")?.value||"");["in","stories","hls","off","name","chat","cfg","hist","seen","fr","ib","me","cmts"].forEach(k=>localStorage.removeItem(k));location.reload()}
+else if(z=="save"){again("নামছে…");const c=await caches.open("reels");for(const v of vids.filter(v=>v.src?.startsWith("https")).slice(0,5))await c.add(new Request(v.src,{mode:"cors"}));await prep();again("নামানো হয়েছে")}
+else if(z=="play"){const r=await(await caches.open("reels")).match(off_[d.n]);player({src:URL.createObjectURL(await r.blob()),c:"অফলাইন ভিডিও"})}
+else if(z=="clear"){await caches.delete("reels");put("hist",[]);await prep();again("মুছে ফেলা হয়েছে")}
+else if(z=="cc"){put("cmts",[]);again("মুছে ফেলা হয়েছে")}
+}catch(err){again("হয়নি: "+esc(err.code||err.message))}},true);
+const r4=render;render=function(){r4();if(window.srv&&!srv.w){srv.w=1;const add=srv.add;srv.add=(id,x)=>{put("cmts",[x,...get("cmts",[])].slice(0,50));return add(id,x)}}
+if(cfg["ডেটা সেভারডেটা সেভার"])document.querySelectorAll("#feed video").forEach(v=>{const u=v.getAttribute("src");if(u.includes("/upload/")&&!u.includes("q_auto:low")){v.preload="none";v.src=u.replace("/upload/","/upload/q_auto:low/")}})};
 render();
 </script><script type="module">
 // ↓↓ এই তিন জায়গায় নিজের তথ্য বসান ↓↓
@@ -455,6 +484,10 @@ const B="https://www.gstatic.com/firebasejs/10.12.2/firebase-",[{initializeApp},
 const app=initializeApp(firebaseConfig),auth=A.getAuth(app),db=F.getFirestore(app);let stop;
 vids.length=0;PPL.length=0;put("in",false);login();render();
 const say=t=>{const m=$("lm");if(m)m.textContent=t;else alert(t)},fail=e=>say("হয়নি: "+(e.code||e.message));
+window.acct={get user(){return auth.currentUser},
+reset:()=>A.sendPasswordResetEmail(auth,auth.currentUser.email),
+remove:async pw=>{const u=auth.currentUser;await A.reauthenticateWithCredential(u,A.EmailAuthProvider.credential(u.email,pw));
+for(const [c,k] of [["posts","uid"],["follows","from"]]){const q=await F.getDocs(F.query(F.collection(db,c),F.where(k,"==",u.uid)));for(const d of q.docs)await F.deleteDoc(d.ref)}await A.deleteUser(u)}};
 window.setName=n=>auth.currentUser&&A.updateProfile(auth.currentUser,{displayName:n}).catch(fail);
 window.pub=async(f,x={})=>{const u=auth.currentUser;if(!u||!f)return;if(f.size>50e6)return say("৫০ MB-এর ছোট ভিডিও দিন");const cap=x.cap||"";
 try{const body=new FormData();body.append("file",f);body.append("upload_preset",PRESET);const r=await new Promise((ok,no)=>{const q=new XMLHttpRequest();q.open("POST",`https://api.cloudinary.com/v1_1/${CLOUD}/video/upload`);q.upload.onprogress=e=>e.lengthComputable&&x.prog?.(Math.round(e.loaded/e.total*100));q.onload=()=>{try{ok(JSON.parse(q.responseText))}catch(e){no(e)}};q.onerror=()=>no(Error("নেট সংযোগ নেই"));q.send(body)});if(!r.secure_url)throw Error(r.error?.message);
