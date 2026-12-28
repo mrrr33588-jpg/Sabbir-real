@@ -56,6 +56,10 @@ body.find nav{display:none}.sb{display:flex;gap:6px;align-items:center;padding:1
 .pv button{color:#fff;background:#0009}.pv .rt2{position:absolute;right:10px;top:60px;display:grid;gap:10px;font-size:13px}.pv .x2{position:absolute;left:10px;top:12px}
 .pv .btm{padding:10px}.pv input{width:100%;padding:11px;border:0;border-radius:10px;margin:4px 0;background:#222;color:#fff}.pv .post{width:100%;background:#6c3df4;font-weight:700;padding:13px}
 .ot{position:absolute;left:8%;right:8%;top:42%;text-align:center;font-size:26px;font-weight:700;color:#fff;text-shadow:0 2px 6px #000;pointer-events:none;overflow-wrap:anywhere}
+.pv .w{margin:8px 0 0;border-radius:18px;overflow:hidden}.pv .pill{position:absolute;top:12px;left:50%;transform:translateX(-50%);border-radius:20px;white-space:nowrap}
+.pv .rt2{top:56px;gap:2px}.pv .rt2 button{display:flex;gap:8px;align-items:center;justify-content:flex-end;background:none;padding:3px;text-shadow:0 1px 4px #000}.rt2 b{width:30px;font-size:20px;text-align:center}
+.pv .duo{display:flex;gap:10px}.duo>button{flex:1;border-radius:30px;padding:13px}.pv .story{background:#fff;color:#000}.pv .post{background:#ff3d71}.pv .wide{width:100%;text-align:left;margin:4px 0 8px}
+.sh{position:absolute;left:0;right:0;bottom:0;max-height:70%;overflow:auto;background:var(--bg);color:var(--fg);border-radius:20px 20px 0 0;padding:8px 14px 20px}.pv .sh button{color:var(--fg);background:none}.sh input[type=text]{background:var(--card);color:var(--fg)}.sh .row{display:flex;gap:10px}.sh small{display:block;opacity:.6}.sh input[type=checkbox],.sh input[type=radio],.sh input[type=range]{width:auto}
 </style></head><body><div id="sp"><i>▶</i>সাব্বির রিয়েল</div><div id="app"><main id="m"></main>
 <nav id="nav"></nav></div>
 <script>
@@ -85,7 +89,7 @@ const on=n=>!off[n],$=id=>document.getElementById(id),esc=s=>s.replace(/[&<>"]/g
 const vids=[{u:"নদীর গল্প",c:"বিকেলের নৌকা #নদী #বাংলা",g:"#0e7c86,#17112b",t:5},{u:"রান্নাঘর",c:"ঝটপট পিঠা #রান্না",g:"#d9480f,#3b0d2e",t:5},{u:"পাহাড় ডায়েরি",c:"মেঘের ভেতর #ভ্রমণ",g:"#6c3df4,#06121f",t:6}];
 const b=(n,t,a="")=>on(n)?`<button ${a}>${t}</button>`:"";
 function video(v,i){return `<section class="v" style="background:linear-gradient(160deg,${v.g})">${v.src?`<video src="${v.src}" loop playsinline muted data-i="${i}"></video>`:""}
-<div class="info"><b>@${esc(v.u)}</b> ${b(20,v.f?"ফলো করছেন":"ফলো",`data-a="f" data-i="${i}"`)}${on(23)?`<div>${esc(v.c)}</div><div>♫ আসল সাউন্ড</div>`:""}</div>
+<div class="info"><b>@${esc(v.u)}</b>${v.ai?"<div>✦ AI দিয়ে তৈরি</div>":""} ${b(20,v.f?"ফলো করছেন":"ফলো",`data-a="f" data-i="${i}"`)}${on(23)?`<div>${esc(v.c)}</div><div>♫ আসল সাউন্ড</div>`:""}</div>
 <div class="side">${b(14,(v.l?"❤️":"🤍")+"<br>"+(v.l?1:0),`data-a="l" data-i="${i}"`)}${b(15,"💬<br>"+(v.m||[]).length,`data-a="c" data-i="${i}"`)}${b(17,v.s?"🔖✓":"🔖",`data-a="s" data-i="${i}"`)}${b(16,"↗️",`data-a="h" data-i="${i}"`)}${b(24,"🚫",`data-a="x" data-i="${i}"`)}</div></section>`}
 function render(){const m=$("m");let h="";
 if(page=="home"){const tabs=[[97,"STEM"],[98,"Community"],[6,"Following"],[5,"For You"]].filter(t=>on(t[0]));
@@ -123,8 +127,8 @@ theme();const P={home:"M3 11l9-8 9 8v10h-6v-6H9v6H3z",users:"M9 11a4 4 0 100-8 4
 function ic(n){return `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${P[n]}"/></svg>`}
 function video(v,i){const k=(n,a,i_,t,c="")=>b(n,ic(i_)+"<br>"+t,`data-a="${a}" data-i="${i}" class="${c}"`);
 return `<section class="v" style="background:linear-gradient(160deg,${v.g})">${v.src?`<video src="${v.src}" loop playsinline muted></video>`:""}
-${v.o?`<div class="ot">${esc(v.o)}</div>`:""}<div class="info"><b>@${esc(v.u)}</b>${on(23)?`<div>${esc(v.c)}</div><div>♫ আসল সাউন্ড</div>`:""}</div>
-<div class="side">${on(21)?`<div class="av">${esc(v.u[0])}</div>`:""}${b(20,v.f?"✓":"+",`class="f" data-a="f" data-i="${i}" aria-label="ফলো"`)}${k(14,"l","heart",v.n??(v.l?1:0),v.l?"liked":"")}${k(15,"c","chat",(v.m||[]).length)}${k(17,"s","save","সেভ",v.s?"saved":"")}${k(16,"h","share","শেয়ার")}${k(24,"x","no","আগ্রহী নই","x")}${on(22)?'<div class="disc"></div>':""}</div></section>`}
+${v.o?`<div class="ot">${esc(v.o)}</div>`:""}<div class="info"><b>@${esc(v.u)}</b>${v.ai?"<div>✦ AI দিয়ে তৈরি</div>":""}${on(23)?`<div>${esc(v.c)}</div><div>♫ আসল সাউন্ড</div>`:""}</div>
+<div class="side">${on(21)?`<div class="av">${esc(v.u[0])}</div>`:""}${b(20,v.f?"✓":"+",`class="f" data-a="f" data-i="${i}" aria-label="ফলো"`)}${k(14,"l","heart",v.n??(v.l?1:0),v.l?"liked":"")}${v.nc?"":k(15,"c","chat",(v.m||[]).length)}${k(17,"s","save","সেভ",v.s?"saved":"")}${k(16,"h","share","শেয়ার")}${k(24,"x","no","আগ্রহী নই","x")}${on(22)?'<div class="disc"></div>':""}</div></section>`}
 let dur="১৫ সে",stream=null,rec=null,pt=0,front=true,who=null;
 const PPL=["মিতু","রাফি","তানিয়া","ইমন","নীলা"],av=(t,c="")=>`<div class="av ${c}">${esc(t[0])}</div>`;
 const li=(a,t,sub,end="",at="")=>`<button class="li" ${at}>${a}<span><b>${t}</b><small>${sub}</small></span>${end}</button>`;
@@ -307,23 +311,45 @@ else{const id=$("le").value.trim(),m=$("lm");if(signup&&!$("ln").value.trim())m.
 login();
 const FL=[["স্বাভাবিক","none",""],["সাদা-কালো","grayscale(1)","e_grayscale"],["পুরোনো","sepia(1)","e_sepia"],["উজ্জ্বল","brightness(1.2)","e_brightness:20"],["গাঢ়","contrast(1.3)","e_contrast:30"]];
 let fl=0,mr=null,tick=0,clip=null,quiet=false;
-function preview(blob){clip=blob;quiet=false;const u=URL.createObjectURL(blob);document.body.insertAdjacentHTML("beforeend",`<div class="pv" role="dialog"><div class="w"><video id="pvv" src="${u}" autoplay loop playsinline style="filter:${FL[fl][1]}"></video><div class="ot" id="ot"></div><button class="x2" data-pv="x">✕ বাতিল</button><div class="rt2"><button data-pv="text">Aa লেখা</button><button data-pv="f">🎨 ফিল্টার</button><button data-pv="st">😊 স্টিকার</button><button data-pv="q">🔊 শব্দ</button></div></div><div class="btm"><input id="ovt" maxlength="60" placeholder="ভিডিওর ওপরে লেখা" hidden><input id="pc" maxlength="150" placeholder="ক্যাপশন ও #হ্যাশট্যাগ"><p id="pm" role="status"></p><button class="post" data-pv="post">পোস্ট</button></div></div>`)}
-const shut=()=>document.querySelector(".pv")?.remove();
+let snd=null,au=null,recent=[],opt={who:0,com:true,re:true,ai:false,orig:true,vol:100};
+const tb=(k,t,i)=>`<button data-pv="${k}"><span>${t}</span><b>${i}</b></button>`;
+function preview(blob){clip=blob;snd=null;au=null;opt={who:0,com:true,re:true,ai:false,orig:true,vol:100};const u=URL.createObjectURL(blob);
+document.body.insertAdjacentHTML("beforeend",`<div class="pv" role="dialog"><div class="w"><video id="pvv" src="${u}" autoplay loop playsinline style="filter:${FL[fl][1]}"></video><div class="ot" id="ot"></div>
+<div id="p1"><button class="x2" data-pv="x" aria-label="ফিরে যান">‹</button><button class="pill" data-pv="snd" id="sn">♫ সাউন্ড যোগ করুন</button><div class="rt2">${tb("set","সেটিংস","⚙")}${tb("share","শেয়ার","➦")}${tb("edit","এডিট","✂")}${tb("soon","টেমপ্লেট","▣")}${tb("text","লেখা","Aa")}${tb("st","স্টিকার","😊")}${tb("f","ফিল্টার","◍")}${tb("soon","ভয়েস","🎙")}${tb("cap","ক্যাপশন","▤")}${tb("save","সেভ","⤓")}</div></div></div>
+<div class="btm"><p id="pm" role="status"></p><input id="ovt" maxlength="60" placeholder="ভিডিওর ওপরে লেখা" hidden><div id="tr" hidden><input id="t1" type="number" min="0" placeholder="শুরু (সেকেন্ড)"><input id="t2" type="number" min="1" placeholder="শেষ (সেকেন্ড)"></div>
+<div id="b1" class="duo"><button class="story" data-pv="story">◎ আপনার স্টোরি</button><button class="post" data-pv="next">পরবর্তী</button></div>
+<div id="b2" hidden><input id="pc" maxlength="150" placeholder="বর্ণনা লিখুন… #হ্যাশট্যাগ"><button class="wide" data-pv="set">🔓 কে দেখবে ও অন্য সেটিংস ›</button><div class="duo"><button data-pv="prev">‹ পেছনে</button><button class="post" data-pv="post">পোস্ট</button></div></div></div></div>`)}
+function sheet2(h){document.querySelector(".sh")?.remove();if(h)document.querySelector(".pv").insertAdjacentHTML("beforeend",`<div class="sh">${h}</div>`)}
+const hdr=t=>`<div class="hd"><i></i><b>${t}</b><button data-pv="close">✕</button></div>`;
+const sw=(k,t,d)=>`<label class="row"><span>${t}<small>${d}</small></span><input type="checkbox" data-o="${k}" ${opt[k]?"checked":""}></label>`;
+function settingsSheet(){sheet2(hdr("সেটিংস")+`<h3>এই পোস্ট কে দেখবে</h3><div class="g">${["🔓 সবাই","🔒 শুধু আমি (ফোনে সেভ হবে, আপলোড হবে না)"].map((t,i)=>`<label class="row"><span>${t}</span><input type="radio" name="who" data-o="who" value="${i}" ${opt.who==i?"checked":""}></label>`).join("")}</div><h3>ভিডিও প্রাইভেসি</h3><div class="g">${sw("com","কমেন্ট চালু","")}${sw("re","পুনরায় ব্যবহার","ডুয়েট ও স্টিচ, পরে কার্যকর হবে")}</div><h3>অ্যাডভান্সড</h3><div class="g">${sw("ai","AI দিয়ে তৈরি","দর্শক এই লেবেল দেখবে")}</div>`)}
+function soundSheet(q=""){sheet2(hdr("সাউন্ড")+`<input type="text" id="sq2" placeholder="সাউন্ড খুঁজুন" value="${esc(q)}"><div class="g">${recent.map((f,i)=>`<button class="row sr" data-pv="use" data-i="${i}"><span>♫ ${esc(f.name)}</span>${snd==f?"✓":""}</button>`).join("")||'<p class="p">ফোন থেকে নিজের বা অনুমতি আছে এমন অডিও যোগ করুন।</p>'}</div><label class="row">➕ ফোন থেকে অডিও যোগ করুন<input type="file" id="af" accept="audio/*" hidden></label>${sw("orig","আসল শব্দ","ভিডিওর নিজের শব্দ")}<label class="row">ভলিউম<input type="range" data-o="vol" value="${opt.vol}"></label>`)}
+function use(f){snd=f;au?.pause();au=new Audio(URL.createObjectURL(f));au.loop=true;au.volume=opt.vol/100;au.play().catch(()=>{});$("sn").textContent="♫ "+f.name.slice(0,18)}
+const shut=()=>{au?.pause();document.querySelector(".pv")?.remove()};
 function stopRec(){clearInterval(tick);if(mr?.state=="recording")mr.stop()}
 function record(btn){if(mr)return stopRec();if(!stream){$("msg2").textContent="ক্যামেরা চালু নেই। ব্রাউজারে ক্যামেরা ও মাইকের অনুমতি দিন।";return}
 const c=[],max={"১৫ সে":15,"৬০ সে":60,"১০ মি":600}[dur]||15;try{mr=new MediaRecorder(stream)}catch{$("msg2").textContent="এই ব্রাউজারে রেকর্ড হয় না";return}
 mr.ondataavailable=x=>c.push(x.data);mr.onstop=()=>{const type=mr.mimeType;mr=null;document.querySelector(".rec")?.classList.remove("go");if(page=="add")preview(new Blob(c,{type}))};
 mr.start();btn.classList.add("go");let n=0;const show=()=>{const m=$("msg2");if(m)m.textContent=`● ${n} / ${max} সেকেন্ড`};show();tick=setInterval(()=>{n++;show();if(n>=max||page!="add")stopRec()},1000)}
-async function post(btn){const x={cap:$("pc").value.trim(),over:$("ovt").value.trim(),tr:[FL[fl][2],quiet?"ac_none":""].filter(Boolean).join(",")};btn.disabled=true;$("pm").textContent="আপলোড হচ্ছে… অপেক্ষা করুন";
-let ok=true;if(window.pub)ok=await window.pub(clip,x);else vids.unshift({u:name_,c:x.cap,o:x.over,g:"#000,#000",src:URL.createObjectURL(clip),mine:1});
-if(!ok){btn.disabled=false;$("pm").textContent="পোস্ট হয়নি। আবার চেষ্টা করুন।";return}shut();page="home";tab=5;render();if($("feed"))$("feed").scrollTop=0}
+function saveFile(){const a=document.createElement("a");a.href=URL.createObjectURL(clip);a.download="sabbir-reel."+(clip.type.includes("mp4")?"mp4":"webm");a.click()}
+async function post(btn){if(opt.who==1){saveFile();$("pm").textContent="ফোনে সেভ হয়েছে, আপলোড করা হয়নি";return}
+const t1=+$("t1").value,t2=+$("t2").value;const x={cap:$("pc").value.trim(),over:$("ovt").value.trim(),ai:opt.ai,nc:!opt.com,snd,mute:!opt.orig,tr:[t2>t1?`so_${t1},eo_${t2}`:"",FL[fl][2]].filter(Boolean).join("/")};
+btn.disabled=true;$("pm").textContent="আপলোড হচ্ছে… অপেক্ষা করুন";const ok=window.pub&&await window.pub(clip,x);if(!ok){btn.disabled=false;$("pm").textContent="পোস্ট হয়নি। আবার চেষ্টা করুন।";return}shut();page="home";tab=5;render();if($("feed"))$("feed").scrollTop=0}
 window.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;const d=t.dataset;
 if(d.x=="rec"){e.stopImmediatePropagation();record(t);return}
 if(d.cam){fl=(fl+1)%FL.length;$("cv").style.filter=FL[fl][1];$("msg2").textContent="ফিল্টার: "+FL[fl][0]}
-const a=d.pv;if(!a)return;if(a=="x")shut();else if(a=="post")post(t);else if(a=="text"){$("ovt").hidden=false;$("ovt").focus()}
+const a=d.pv;if(!a)return;const say=m=>$("pm").textContent=m;
+if(a=="x")shut();else if(a=="post")post(t);else if(a=="next"||a=="prev"){const n=a=="next";$("p1").hidden=$("b1").hidden=n;$("b2").hidden=!n}
+else if(a=="set")settingsSheet();else if(a=="snd")soundSheet();else if(a=="close")sheet2();else if(a=="use"){use(recent[d.i]);sheet2()}
+else if(a=="text"||a=="cap"){$("ovt").hidden=false;$("ovt").focus()}else if(a=="edit")$("tr").hidden=!$("tr").hidden
 else if(a=="st"){const i=$("ovt");i.hidden=false;i.value+=["❤️","🔥","😂","✨"][Math.floor(Math.random()*4)];$("ot").textContent=i.value}
-else if(a=="f"){fl=(fl+1)%FL.length;$("pvv").style.filter=FL[fl][1];t.textContent="🎨 "+FL[fl][0]}
-else if(a=="q"){quiet=!quiet;$("pvv").muted=quiet;t.textContent=quiet?"🔇 শব্দ বন্ধ":"🔊 শব্দ"}},true);
+else if(a=="f"){fl=(fl+1)%FL.length;$("pvv").style.filter=FL[fl][1];say("ফিল্টার: "+FL[fl][0])}
+else if(a=="save")saveFile();else if(a=="soon")say("এই টুল পরের ধাপে আসবে");
+else if(a=="share"){const f=new File([clip],"sabbir-reel.webm",{type:clip.type});navigator.canShare?.({files:[f]})?navigator.share({files:[f]}).catch(()=>{}):say("এই ফোনে শেয়ার হচ্ছে না, সেভ করে পাঠান")}
+else if(a=="story"){posted({u:URL.createObjectURL(clip),v:true});shut()}},true);
+window.addEventListener("change",e=>{const t=e.target,o=t.dataset.o;if(o){opt[o]=t.type=="checkbox"?t.checked:+t.value;if(o=="orig")$("pvv").muted=!opt.orig;if(o=="vol"&&au)au.volume=opt.vol/100}
+if(t.id=="af"&&t.files[0]){recent.unshift(t.files[0]);use(t.files[0]);soundSheet()}},true);
+document.addEventListener("input",e=>{if(e.target.id=="sq2")document.querySelectorAll(".sr").forEach(r=>r.hidden=!r.textContent.toLowerCase().includes(e.target.value.toLowerCase()))});
 window.addEventListener("change",e=>{if(e.target.id=="up"&&e.target.files[0]){e.stopImmediatePropagation();preview(e.target.files[0])}},true);
 document.addEventListener("input",e=>{if(e.target.id=="ovt")$("ot").textContent=e.target.value});
 render();
@@ -338,10 +364,11 @@ vids.length=0;PPL.length=0;put("in",false);login();render();
 const say=t=>{const m=$("lm");if(m)m.textContent=t;else alert(t)},fail=e=>say("হয়নি: "+(e.code||e.message));
 window.pub=async(f,x={})=>{const u=auth.currentUser;if(!u||!f)return;if(f.size>50e6)return say("৫০ MB-এর ছোট ভিডিও দিন");const cap=x.cap||"";
 try{const body=new FormData();body.append("file",f);body.append("upload_preset",PRESET);const r=await(await fetch(`https://api.cloudinary.com/v1_1/${CLOUD}/video/upload`,{method:"POST",body})).json();if(!r.secure_url)throw Error(r.error?.message);
-await F.addDoc(F.collection(db,"posts"),{uid:u.uid,name:u.displayName||name_,caption:cap.slice(0,150),url:x.tr?r.secure_url.replace("/upload/","/upload/"+x.tr+"/"):r.secure_url,over:x.over||"",likes:[],time:F.serverTimestamp()});return true}catch(e){fail(e)}};
+let layer="";if(x.snd){const b2=new FormData();b2.append("file",x.snd);b2.append("upload_preset",PRESET);const q=await(await fetch(`https://api.cloudinary.com/v1_1/${CLOUD}/video/upload`,{method:"POST",body:b2})).json();if(!q.public_id)throw Error(q.error?.message);layer=`l_video:${q.public_id.replaceAll("/",":")},fl_no_overflow/fl_layer_apply`}
+await F.addDoc(F.collection(db,"posts"),{uid:u.uid,name:u.displayName||name_,caption:cap.slice(0,150),url:r.secure_url.replace("/upload/","/upload/"+[x.tr,x.mute||x.snd?"e_volume:mute":"",layer].filter(Boolean).join("/")+"/").replace("/upload//","/upload/"),over:x.over||"",ai:!!x.ai,nc:!!x.nc,likes:[],time:F.serverTimestamp()});return true}catch(e){fail(e)}};
 A.onAuthStateChanged(auth,u=>{stop?.();put("in",!!u);if(u){name_=u.displayName||name_;put("name",name_)}login();render();if(!u)return;
 stop=F.onSnapshot(F.query(F.collection(db,"posts"),F.orderBy("time","desc"),F.limit(20)),snap=>{const old=Object.fromEntries(vids.map(v=>[v.id,v]));
-vids.splice(0,vids.length,...snap.docs.map(d=>{const p=d.data();return{...old[d.id],id:d.id,uid:p.uid,u:p.name,c:p.caption,o:String(p.over||"").slice(0,80),g:"#17112b,#000",src:/^https:\/\/res\.cloudinary\.com\/[^"<> ]+$/.test(p.url)?p.url:"",l:p.likes.includes(u.uid),n:p.likes.length,mine:p.uid==u.uid}}));if(page=="home"||page=="me")render()},fail)});
+vids.splice(0,vids.length,...snap.docs.map(d=>{const p=d.data();return{...old[d.id],id:d.id,uid:p.uid,u:p.name,c:p.caption,o:String(p.over||"").slice(0,80),ai:!!p.ai,nc:!!p.nc,g:"#17112b,#000",src:/^https:\/\/res\.cloudinary\.com\/[^"<> ]+$/.test(p.url)?p.url:"",l:p.likes.includes(u.uid),n:p.likes.length,mine:p.uid==u.uid}}));if(page=="home"||page=="me")render()},fail)});
 window.addEventListener("click",e=>{if(e.target.tagName=="VIDEO")e.target.muted=false;const t=e.target.closest("button");if(!t)return;const d=t.dataset,u=auth.currentUser;
 if(d.act=="লগ আউট")A.signOut(auth);
 if(d.lg=="guest"){e.stopImmediatePropagation();say("অ্যাকাউন্ট খুলে ঢুকুন")}
