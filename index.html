@@ -69,6 +69,8 @@ body.find nav{display:none}.sb{display:flex;gap:6px;align-items:center;padding:1
 .bs{position:fixed;inset:0;z-index:9;background:#0006;display:flex;align-items:flex-end}.bs>div{width:100%;max-width:460px;margin:auto auto 0;max-height:70%;display:flex;flex-direction:column;overflow:auto;background:var(--bg);color:var(--fg);border-radius:18px 18px 0 0}
 .cl{overflow:auto;min-height:180px}.tg,.tg2{background:none!important;padding:0;font-weight:700;color:inherit}.tg2{font-size:12px;opacity:.6;margin-right:14px}.av.big{width:96px;height:96px;margin:auto;font-size:36px}
 body.clear .info,body.clear .side,body.clear .tabs,body.clear nav{display:none}
+.up{position:fixed;left:12px;top:calc(62px + env(safe-area-inset-top,0px));z-index:6;width:52px;height:52px;border-radius:50%;background:conic-gradient(#ff3d71 calc(var(--p,0)*1%),#fff5 0);display:grid;place-content:center}.up b{display:grid;place-content:center;width:44px;height:44px;border-radius:50%;background:#000c;color:#fff;font-size:12px}
+.grid video{pointer-events:none}
 </style></head><body><div id="sp"><i>▶</i>সাব্বির রিয়েল</div><div id="app"><main id="m"></main>
 <nav id="nav"></nav></div>
 <script>
@@ -343,7 +345,9 @@ mr.start();btn.classList.add("go");let n=0;const show=()=>{const m=$("msg2");if(
 function saveFile(){const a=document.createElement("a");a.href=URL.createObjectURL(clip);a.download="sabbir-reel."+(clip.type.includes("mp4")?"mp4":"webm");a.click()}
 async function post(btn){if(opt.who==1){saveFile();$("pm").textContent="ফোনে সেভ হয়েছে, আপলোড করা হয়নি";return}
 const t1=+$("t1").value,t2=+$("t2").value;const x={cap:$("pc").value.trim(),over:$("ovt").value.trim(),os:st.join(","),ai:opt.ai,nc:!opt.com,nd:!opt.dl,snd,mute:!opt.orig,tr:[t2>t1?`so_${t1},eo_${t2}`:"",FL[fl][2]].filter(Boolean).join("/")};
-btn.disabled=true;$("pm").textContent="আপলোড হচ্ছে… অপেক্ষা করুন";const ok=window.pub&&await window.pub(clip,x);if(!ok){btn.disabled=false;$("pm").textContent="পোস্ট হয়নি। আবার চেষ্টা করুন।";return}shut();page="home";tab=5;render();if($("feed"))$("feed").scrollTop=0}
+if(!window.pub){$("pm").textContent="সার্ভার যুক্ত হয়নি";return}const file=clip;shut();page="home";tab=5;render();
+const g=document.createElement("div");g.className="up";g.innerHTML="<b>0%</b>";document.body.append(g);const set=p=>{g.style.setProperty("--p",p);g.firstChild.textContent=p+"%"};
+window.pub(file,{...x,prog:p=>set(Math.min(99,p))}).then(ok=>{if(ok){set(100)}else g.firstChild.textContent="✕";setTimeout(()=>g.remove(),2500)})}
 window.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;const d=t.dataset;
 if(d.x=="rec"){e.stopImmediatePropagation();record(t);return}
 if(d.cam){fl=(fl+1)%FL.length;$("cv").style.filter=FL[fl][1];$("msg2").textContent="ফিল্টার: "+FL[fl][0]}
@@ -404,7 +408,7 @@ const sheet3=h=>{document.querySelector(".bs")?.remove();if(h)document.body.inse
 const closeAll=()=>{window.srv?.stop();sheet3()},row_=(k,t)=>`<button class="li" data-m="${k}"><span>${t}</span></button>`;
 function comments(v){cur_=v;sheet3(`<div class="hd"><i></i><b id="cn">কমেন্ট</b><button data-m="close">✕</button></div><div id="cl" class="cl"><p class="p">লোড হচ্ছে…</p></div><div class="sb"><input type="text" id="ci" maxlength="300" placeholder="কমেন্ট লিখুন…"><button data-m="send">পাঠান</button></div>`);
 srv.listen(v.id,L=>{const c=$("cl");if(!c)return;v.cc=L.length;$("cn").textContent=L.length+"টি কমেন্ট";c.innerHTML=L.map(x=>`<div class="li"><div class="av">${esc(String(x.name)[0]||"?")}</div><span><small>${esc(x.name)}</small>${esc(x.text)}<br><button class="tg2" data-m="reply" data-n="${esc(x.name)}">উত্তর দিন</button>${x.uid==srv.me()||v.mine?`<button class="tg2" data-m="cdel" data-n="${x.id}">মুছুন</button>`:""}</span></div>`).join("")||'<p class="p">প্রথম কমেন্টটি আপনি করুন।</p>'})}
-async function creator(v){ov(`<button data-s="close">‹</button><div style="text-align:center">${av(v.u,"big")}<h1>${esc(v.u)}</h1><p id="cc_"></p>${v.uid!=srv.me()?`<button class="fb" data-m="fol" data-n="${v.uid}">${srv.follows(v.uid)?"ফলো করছেন ✓":"ফলো"}</button>`:""}</div><div class="grid">${vids.map((x,i)=>x.uid==v.uid?`<div data-play="${i}" style="background:#000"><video src="${x.src}#t=0.5" preload="metadata" muted style="width:100%;height:100%;object-fit:cover"></video></div>`:"").join("")}</div>`);
+async function creator(v){if(cfg[VK]&&v.uid!=srv.me())srv.view(v.uid);ov(`<button data-s="close">‹</button><div style="text-align:center">${av(v.u,"big")}<h1>${esc(v.u)}</h1><p id="cc_"></p>${v.uid!=srv.me()?`<button class="fb" data-m="fol" data-n="${v.uid}">${srv.follows(v.uid)?"ফলো করছেন ✓":"ফলো"}</button>`:""}</div><div class="grid">${vids.map((x,i)=>x.uid==v.uid?`<div data-play="${i}" style="background:#000"><video src="${x.src}#t=0.5" preload="metadata" muted style="width:100%;height:100%;object-fit:cover"></video></div>`:"").join("")}</div>`);
 const [a,b]=await srv.counts(v.uid);if($("cc_"))$("cc_").textContent=`${a} Followers · ${b} Following`}
 function menu(v){cur_=v;sheet3(row_("speed",`প্লেব্যাক স্পিড: ${rate}x`)+row_("auto",`অটো স্ক্রল: ${auto?"চালু":"বন্ধ"}`)+row_("clear",document.body.classList.contains("clear")?"বাটন ফিরিয়ে আনুন":"স্ক্রিন পরিষ্কার করুন")+(v.nd&&!v.mine?"":row_("dl","ভিডিও ডাউনলোড"))+row_("link","লিংক কপি")+row_("no","আগ্রহী নই")+(v.mine?"":row_("rep","রিপোর্ট"))+row_("close","বাতিল"))}
 const vidOf=el=>vids[el.closest(".v")?.querySelector("[data-i]")?.dataset.i];
@@ -428,6 +432,19 @@ const r2=render;render=function(){r2();if(!window.srv)return;
 if(page=="home")vids.forEach((v,i)=>{if(v.id&&v.cc==null&&!v.nc){v.cc=0;srv.count(v.id).then(n=>{v.cc=n;const b_=document.querySelector(`#feed [data-a="c"][data-i="${i}"] .ix, #feed [data-a="c"][data-i="${i}"]`);if(b_)b_.lastChild.textContent=n}).catch(()=>{})}});
 if(linked&&page=="home"){const n=vids.filter(x=>!x.x&&!x.hide).findIndex(x=>x.id==linked);if(n>=0&&$("feed")){$("feed").scrollTop=n*$("feed").clientHeight;linked=null}}
 if(page=="me"){const g=$("m").querySelectorAll(".st b");srv.counts(srv.me()).then(([a,b])=>{if(g[1]){g[0].textContent=b;g[1].textContent=a}}).catch(()=>{})}};
+const VK="প্রোফাইল ভিউভিউ ইতিহাস চালু";
+async function viewsPage(){const head_='<button data-s="close">‹</button><h1>প্রোফাইল ভিউ</h1>';
+if(!cfg[VK])return ov(head_+'<p>চালু করলে গত ৩০ দিনে কে আপনার প্রোফাইল দেখেছে তা দেখতে পাবেন। যাদের এটি চালু আছে শুধু তাদের দেখা যাবে। আপনিও কারও প্রোফাইল দেখলে তিনি জানতে পারবেন।</p><button class="fb" data-v="on">চালু করুন</button>');
+ov(head_+'<div id="vl"><p>লোড হচ্ছে…</p></div><button data-v="off">প্রোফাইল ভিউ বন্ধ করুন</button>');let h;
+try{const L=window.srv?await srv.viewers():[];h=L.map(x=>`<div class="li">${av(String(x.name))}<span><b>${esc(x.name)}</b><small>${x.time?.toDate().toLocaleDateString("bn-BD")||""}</small></span></div>`).join("")||"<p>গত ৩০ দিনে কোনো ভিউ নেই।</p>"}catch{h="<p>দেখা যাচ্ছে না। Firestore-এর নতুন Rules Publish করুন।</p>"}
+if($("vl"))$("vl").innerHTML=h}
+function player(v){ov(`<div><button data-s="close">‹ ফিরে যান</button></div><div class="st1"><video src="${v.src}" controls autoplay loop playsinline></video></div><p id="pe">${esc(v.c)}</p>`,"view");document.querySelector(".ov video").onerror=()=>$("pe").textContent="ভিডিওটি লোড হয়নি"}
+window.addEventListener("click",e=>{const g=page=="me"&&e.target.closest(".grid [data-play]");if(g&&!e.target.closest(".ov")){e.stopImmediatePropagation();player(vids[g.dataset.play]);return}
+const t=e.target.closest("button");if(!t)return;if(t.getAttribute("aria-label")=="প্রোফাইল ভিউ"){e.stopImmediatePropagation();viewsPage()}else if(t.dataset.v){cfg[VK]=t.dataset.v=="on";put("cfg",cfg);viewsPage()}},true);
+let sig="";const r3=render;render=function(){const f=$("feed"),now=page+tab+vids.filter(v=>!v.x&&!v.hide&&(tab!=6||v.f)).map(v=>v.id||v.u).join();
+if(page=="home"&&f&&now==sig){f.querySelectorAll(".v").forEach(el=>{const v=vids[el.querySelector("[data-i]")?.dataset.i];if(!v)return;const set=(a,cls,on_,n)=>{const x=el.querySelector(`[data-a="${a}"]`);if(!x)return;x.classList.toggle(cls,!!on_);if(n!=null)(x.querySelector(".ix")||x).lastChild.textContent=n};
+set("l","liked",v.l,v.n??(v.l?1:0));set("s","saved",v.s);const fb=el.querySelector('[data-a="f"]');if(fb)fb.textContent=v.f?"✓":"+"});return}
+const at={};document.querySelectorAll("#feed video").forEach(x=>at[x.getAttribute("src")]=x.currentTime);r3();sig=now;document.querySelectorAll("#feed video").forEach(x=>{const t=at[x.getAttribute("src")];if(t)x.currentTime=t})};
 render();
 </script><script type="module">
 // ↓↓ এই তিন জায়গায় নিজের তথ্য বসান ↓↓
@@ -440,7 +457,7 @@ vids.length=0;PPL.length=0;put("in",false);login();render();
 const say=t=>{const m=$("lm");if(m)m.textContent=t;else alert(t)},fail=e=>say("হয়নি: "+(e.code||e.message));
 window.setName=n=>auth.currentUser&&A.updateProfile(auth.currentUser,{displayName:n}).catch(fail);
 window.pub=async(f,x={})=>{const u=auth.currentUser;if(!u||!f)return;if(f.size>50e6)return say("৫০ MB-এর ছোট ভিডিও দিন");const cap=x.cap||"";
-try{const body=new FormData();body.append("file",f);body.append("upload_preset",PRESET);const r=await(await fetch(`https://api.cloudinary.com/v1_1/${CLOUD}/video/upload`,{method:"POST",body})).json();if(!r.secure_url)throw Error(r.error?.message);
+try{const body=new FormData();body.append("file",f);body.append("upload_preset",PRESET);const r=await new Promise((ok,no)=>{const q=new XMLHttpRequest();q.open("POST",`https://api.cloudinary.com/v1_1/${CLOUD}/video/upload`);q.upload.onprogress=e=>e.lengthComputable&&x.prog?.(Math.round(e.loaded/e.total*100));q.onload=()=>{try{ok(JSON.parse(q.responseText))}catch(e){no(e)}};q.onerror=()=>no(Error("নেট সংযোগ নেই"));q.send(body)});if(!r.secure_url)throw Error(r.error?.message);
 let layer="";if(x.snd){const b2=new FormData();b2.append("file",x.snd);b2.append("upload_preset",PRESET);const q=await(await fetch(`https://api.cloudinary.com/v1_1/${CLOUD}/video/upload`,{method:"POST",body:b2})).json();if(!q.public_id)throw Error(q.error?.message);layer=`l_video:${q.public_id.replaceAll("/",":")},fl_no_overflow/fl_layer_apply`}
 await F.addDoc(F.collection(db,"posts"),{uid:u.uid,name:u.displayName||name_,caption:cap.slice(0,150),url:r.secure_url.replace("/upload/","/upload/"+[x.tr,x.mute||x.snd?"e_volume:mute":"",layer].filter(Boolean).join("/")+"/").replace("/upload//","/upload/"),over:x.over||"",os:x.os||"",ai:!!x.ai,nc:!!x.nc,nd:!!x.nd,likes:[],time:F.serverTimestamp()});return true}catch(e){fail(e)}};
 A.onAuthStateChanged(auth,u=>{stop?.();put("in",!!u);if(u){name_=u.displayName||name_;put("name",name_)}login();render();if(!u)return;
@@ -454,6 +471,8 @@ counts:async id=>[await count(F.query(col("follows"),F.where("to","==",id))),awa
 listen:(id,cb)=>{stopC?.();stopC=F.onSnapshot(F.query(cm(id),F.orderBy("time"),F.limit(100)),q=>cb(q.docs.map(d=>({id:d.id,...d.data()}))),fail)},stop:()=>stopC?.(),
 add:(id,text)=>F.addDoc(cm(id),{uid:auth.currentUser.uid,name:auth.currentUser.displayName||name_,text,time:F.serverTimestamp()}).catch(fail),
 del:(id,c)=>F.deleteDoc(F.doc(db,"posts",id,"comments",c)).catch(fail),count:id=>count(cm(id)),
+view:id=>F.setDoc(F.doc(db,"views",id+"_"+auth.currentUser.uid),{owner:id,viewer:auth.currentUser.uid,name:auth.currentUser.displayName||name_,time:F.serverTimestamp()}).catch(()=>{}),
+viewers:async()=>(await F.getDocs(F.query(col("views"),F.where("owner","==",auth.currentUser.uid)))).docs.map(d=>d.data()).filter(x=>Date.now()-(x.time?.toMillis()||0)<2592e6).sort((a,b)=>b.time-a.time),
 report:(post,why)=>F.addDoc(col("reports"),{post,why,by:auth.currentUser.uid})};
 window.addEventListener("click",e=>{if(e.target.tagName=="VIDEO")e.target.muted=false;const t=e.target.closest("button");if(!t)return;const d=t.dataset,u=auth.currentUser;
 if(d.act=="লগ আউট")A.signOut(auth);
